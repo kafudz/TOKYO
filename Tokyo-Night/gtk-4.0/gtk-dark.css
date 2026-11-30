@@ -1,0 +1,3 @@
+/* Tokyo Night is dark by design.
+ * Keep the dark preference request on the same, tested stylesheet. */
+@import url("gtk.css");

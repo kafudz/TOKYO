@@ -1,24 +1,30 @@
-/* NASA Deep Space Dark — GTK 3
- * Deep-navy mission-control surfaces, cyan telemetry accents, 5-6px control radii.
+/* Tokyo Night — GTK 3
+ * Tokyo Night palette from folke/tokyonight.nvim: deep blue-violet surfaces,
+ * bright blue/cyan accents, 5-6px control radii.
  * Pure CSS: no image assets, no engines, no external dependencies.
  */
 
 /* ── Palette ─────────────────────────────────────────────────────────────── */
-@define-color space      #0B1120;
-@define-color surface    #111827;
-@define-color raised     #1B2637;
-@define-color border     #24334C;
-@define-color foreground #E8F0FE;
-@define-color muted      #9AAAC5;
-@define-color blue       #0B3D91;
-@define-color cyan       #00D4FF;
-@define-color cyan_hi    #6FE9FF;
-@define-color warning    #FFB800;
-@define-color error      #FC3D21;
-@define-color success    #3DDC97;
-@define-color hover      rgba(232, 240, 254, 0.06);
-@define-color selection  rgba(0, 212, 255, 0.16);
-@define-color glow       rgba(0, 212, 255, 0.22);
+@define-color space      #1A1B26;
+@define-color surface    #24283B;
+@define-color raised     #292E42;
+@define-color border     #3B4261;
+@define-color foreground #C0CAF5;
+@define-color muted      #A9B1D6;
+@define-color insensitive #565F89;
+@define-color blue       #7AA2F7;
+@define-color cyan       #7DCFFF;
+@define-color cyan_hi    #B4F9F8;
+@define-color magenta    #BB9AF7;
+@define-color warning    #E0AF68;
+@define-color error      #F7768E;
+@define-color success    #9ECE6A;
+@define-color on_accent  #1A1B26;
+@define-color slider     #414868;
+@define-color hover      rgba(192, 202, 245, 0.08);
+@define-color selection  rgba(122, 162, 247, 0.22);
+@define-color glow       rgba(125, 207, 255, 0.28);
+@define-color shadow     rgba(0, 0, 0, 0.55);
 
 /* Named colors consumed by third-party GTK 3 apps */
 @define-color theme_fg_color              @foreground;
@@ -26,9 +32,9 @@
 @define-color theme_bg_color              @space;
 @define-color theme_base_color            @space;
 @define-color theme_selected_bg_color     @blue;
-@define-color theme_selected_fg_color     #FFFFFF;
+@define-color theme_selected_fg_color     @on_accent;
 @define-color theme_insensitive_bg_color  @surface;
-@define-color theme_insensitive_fg_color  @muted;
+@define-color theme_insensitive_fg_color  @insensitive;
 @define-color theme_unfocused_bg_color    @space;
 @define-color theme_unfocused_fg_color    @foreground;
 @define-color theme_unfocused_base_color  @space;
@@ -41,7 +47,7 @@
 * { color: @foreground; text-shadow: none; box-shadow: none;
     outline-color: transparent; outline-style: solid; outline-width: 2px; outline-offset: -2px; }
 *:focus { outline-color: @cyan; }
-*:disabled { color: @muted; -gtk-icon-effect: dim; }
+*:disabled { color: @insensitive; -gtk-icon-effect: dim; }
 
 window, .background, dialog, messagedialog { background-color: @space; color: @foreground; }
 window.csd decoration { border-radius: 8px 8px 0 0; }
@@ -55,7 +61,7 @@ headerbar .title { font-weight: 600; }
 headerbar .subtitle { color: @muted; font-size: 0.9em; }
 headerbar button, .titlebar button { background-color: transparent; border-color: transparent; }
 headerbar button:hover, .titlebar button:hover { background-color: @hover; }
-headerbar button:active, .titlebar button:active { background-color: @blue; border-color: transparent; color: #FFFFFF; }
+headerbar button:active, .titlebar button:active { background-color: @blue; border-color: transparent; color: @on_accent; }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 button { background-color: @raised; color: @foreground;
@@ -63,14 +69,14 @@ button { background-color: @raised; color: @foreground;
   padding: 5px 12px; min-height: 22px;
   transition: background-color 120ms ease, border-color 120ms ease; }
 button:hover { background-color: shade(@raised, 1.12); border-color: @cyan; }
-button:active, button:checked { background-color: @blue; color: #FFFFFF; border-color: @cyan; }
+button:active, button:checked { background-color: @blue; color: @on_accent; border-color: @cyan; }
 button.flat { background-color: transparent; border-color: transparent; }
 button.flat:hover { background-color: @hover; }
 button.suggested-action { background-color: @cyan; color: @space; border-color: @cyan; font-weight: 600; }
-button.destructive-action { background-color: @error; color: #FFFFFF; border-color: @error; }
+button.destructive-action { background-color: @error; color: @on_accent; border-color: @error; }
 button.circular { border-radius: 999px; padding: 5px; }
 button:disabled, button.suggested-action:disabled, button.destructive-action:disabled {
-  background-color: @surface; color: @muted; border-color: @border; }
+  background-color: @surface; color: @insensitive; border-color: @border; }
 
 /* ── Text entry ──────────────────────────────────────────────────────────── */
 entry, .entry, searchentry, spinbutton { background-color: @space; color: @foreground;
@@ -78,7 +84,7 @@ entry, .entry, searchentry, spinbutton { background-color: @space; color: @foreg
   min-height: 20px; caret-color: @cyan; }
 entry:hover, searchentry:hover, spinbutton:hover { border-color: @muted; }
 entry:focus, searchentry:focus { border-color: @cyan; box-shadow: 0 0 0 2px @glow; }
-entry:disabled { background-color: @surface; color: @muted; }
+entry:disabled { background-color: @surface; color: @insensitive; }
 spinbutton > entry, spinbutton > button { background: none; border: none; box-shadow: none; padding: 0 2px; }
 textview, .view { background-color: @space; color: @foreground; }
 textview text { background-color: transparent; color: @foreground; caret-color: @cyan; }
@@ -115,7 +121,7 @@ switch:checked slider { background-color: @cyan; }
 check, radio { background-color: @space; border: 1px solid @muted;
   border-radius: 4px; min-width: 15px; min-height: 15px; }
 radio { border-radius: 50%; }
-check:checked, radio:checked, check:indeterminate { background-color: @blue; border-color: @cyan; color: #FFFFFF; }
+check:checked, radio:checked, check:indeterminate { background-color: @blue; border-color: @cyan; color: @on_accent; }
 check:hover, radio:hover { border-color: @cyan; }
 
 /* ── Menus, popovers, tooltips ───────────────────────────────────────────── */
@@ -131,7 +137,7 @@ tooltip, .tooltip { background-color: @raised; color: @foreground;
 scrollbar { -GtkScrollbar-has-backward-stepper: false; -GtkScrollbar-has-forward-stepper: false;
   background-color: transparent; border: none; }
 scrollbar trough { background-color: transparent; border: none; }
-scrollbar slider { background-color: #2C3B57; border: none; border-radius: 999px;
+scrollbar slider { background-color: @slider; border: none; border-radius: 999px;
   min-width: 7px; min-height: 7px; margin: 1px; }
 scrollbar slider:hover { background-color: @cyan; }
 scrollbar button, scrollbar arrow { -gtk-icon-source: none; min-width: 0; min-height: 0;

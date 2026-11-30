@@ -1,0 +1,201 @@
+/* Tokyo Night — GTK 4
+ * Tokyo Night palette from folke/tokyonight.nvim: deep blue-violet surfaces,
+ * bright blue/cyan accents, 5-6px control radii.
+ * Pure CSS: no image assets, no engines, no external dependencies.
+ * gtk-dark.css shares this sheet: the theme is dark by design.
+ */
+
+/* ── Palette ─────────────────────────────────────────────────────────────── */
+@define-color space      #1A1B26;
+@define-color surface    #24283B;
+@define-color raised     #292E42;
+@define-color border     #3B4261;
+@define-color foreground #C0CAF5;
+@define-color muted      #A9B1D6;
+@define-color insensitive #565F89;
+@define-color blue       #7AA2F7;
+@define-color cyan       #7DCFFF;
+@define-color cyan_hi    #B4F9F8;
+@define-color magenta    #BB9AF7;
+@define-color warning    #E0AF68;
+@define-color error      #F7768E;
+@define-color success    #9ECE6A;
+@define-color on_accent  #1A1B26;
+@define-color slider     #414868;
+@define-color hover      rgba(192, 202, 245, 0.08);
+@define-color selection  rgba(122, 162, 247, 0.22);
+@define-color glow       rgba(125, 207, 255, 0.28);
+@define-color shadow     rgba(0, 0, 0, 0.55);
+
+/* Standard GTK 4 / libadwaita color names, mapped to the Tokyo Night palette */
+@define-color window_bg_color            @space;
+@define-color window_fg_color            @foreground;
+@define-color view_bg_color              @space;
+@define-color view_fg_color              @foreground;
+@define-color headerbar_bg_color         @surface;
+@define-color headerbar_fg_color         @foreground;
+@define-color headerbar_border_color     @border;
+@define-color headerbar_backdrop_color   @space;
+@define-color headerbar_shade_color      @shadow;
+@define-color card_bg_color              @surface;
+@define-color card_fg_color              @foreground;
+@define-color card_shade_color           @shadow;
+@define-color shade_color                @shadow;
+@define-color dialog_bg_color            @surface;
+@define-color dialog_fg_color            @foreground;
+@define-color popover_bg_color           @surface;
+@define-color popover_fg_color           @foreground;
+@define-color accent_bg_color            @blue;
+@define-color accent_fg_color            @on_accent;
+@define-color accent_color               @blue;
+@define-color destructive_bg_color       @error;
+@define-color destructive_fg_color       @on_accent;
+@define-color destructive_color          @error;
+@define-color success_bg_color           @success;
+@define-color success_fg_color           @on_accent;
+@define-color success_color              @success;
+@define-color warning_bg_color           @warning;
+@define-color warning_fg_color           @on_accent;
+@define-color warning_color              @warning;
+@define-color error_bg_color             @error;
+@define-color error_fg_color             @on_accent;
+@define-color error_color                @error;
+@define-color selected_bg_color          @blue;
+@define-color selected_fg_color          @on_accent;
+@define-color insensitive_bg_color       @surface;
+@define-color insensitive_fg_color       @insensitive;
+@define-color insensitive_base_color     @space;
+@define-color thumbnail_bg_color         @surface;
+@define-color thumbnail_fg_color         @foreground;
+@define-color scrollbar_outline_color    @shadow;
+@define-color borders                    @border;
+@define-color theme_selected_bg_color    @blue;
+@define-color theme_selected_fg_color    @on_accent;
+
+/* ── Base states ─────────────────────────────────────────────────────────── */
+* { color: @foreground; caret-color: @cyan; text-shadow: none; box-shadow: none;
+    outline-color: transparent; outline-style: solid; outline-width: 2px; outline-offset: -2px;
+    -gtk-icon-style: regular; }
+*:focus-visible { outline-color: @cyan; }
+*:disabled { color: @insensitive; -gtk-icon-filter: opacity(0.5); }
+
+window, .background, dialog, dialog .content { background-color: @space; color: @foreground; }
+window.csd { border-radius: 10px; }
+window.csd.maximized, window.csd.fullscreen, window.csd.tiled { border-radius: 0; }
+
+/* ── Header bar ──────────────────────────────────────────────────────────── */
+headerbar, .titlebar { background-color: @surface; color: @foreground;
+  border-bottom: 1px solid @border; min-height: 42px; padding: 0 6px; }
+headerbar:backdrop, .titlebar:backdrop { background-color: @space; color: @muted; }
+headerbar .title { font-weight: 600; }
+headerbar .subtitle { color: @muted; font-size: 0.9em; }
+headerbar button, .titlebar button { background-color: transparent; border-color: transparent; }
+headerbar button:hover, .titlebar button:hover { background-color: @hover; }
+headerbar button:active, .titlebar button:active { background-color: @blue; border-color: transparent; color: @on_accent; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+button, .button { background-color: @raised; color: @foreground;
+  border: 1px solid @border; border-radius: 6px;
+  padding: 5px 12px; min-height: 22px;
+  transition: background-color 120ms ease, border-color 120ms ease; }
+button:hover, .button:hover { background-color: shade(@raised, 1.12); border-color: @cyan; }
+button:active, button:checked, .button:active, .button:checked {
+  background-color: @blue; color: @on_accent; border-color: @cyan; }
+button.flat, .button.flat { background-color: transparent; border-color: transparent; }
+button.flat:hover, .button.flat:hover { background-color: @hover; }
+button.suggested-action, .suggested-action { background-color: @cyan; color: @space;
+  border-color: @cyan; font-weight: 600; }
+button.destructive-action, .destructive-action { background-color: @error;
+  color: @on_accent; border-color: @error; }
+button.circular, .button.circular { border-radius: 999px; padding: 5px; }
+button:disabled, button.suggested-action:disabled, button.destructive-action:disabled {
+  background-color: @surface; color: @insensitive; border-color: @border; }
+
+/* ── Text entry ──────────────────────────────────────────────────────────── */
+entry, .entry, searchentry, spinbutton { background-color: @space; color: @foreground;
+  border: 1px solid @border; border-radius: 5px; padding: 5px 8px;
+  min-height: 20px; caret-color: @cyan; }
+entry:hover, searchentry:hover, spinbutton:hover { border-color: @muted; }
+entry:focus-within, searchentry:focus-within { border-color: @cyan; box-shadow: 0 0 0 2px @glow; }
+entry:disabled { background-color: @surface; color: @insensitive; }
+spinbutton entry, spinbutton button { background: none; border: none; box-shadow: none; padding: 0 2px; }
+textview, .view { background-color: @space; color: @foreground; }
+textview text { background-color: transparent; color: @foreground; caret-color: @cyan; }
+
+/* ── Views, rows, selection ──────────────────────────────────────────────── */
+list, listview, columnview, treeview, .view, row { background-color: @space; color: @foreground; }
+selection, *:selected, row:selected { background-color: @selection; color: @foreground; }
+row, listview row, columnview row { padding: 5px 8px; min-height: 24px; }
+row:hover { background-color: @hover; }
+.sidebar, placessidebar { background-color: @surface; color: @foreground; border-right: 1px solid @border; }
+.sidebar row:selected, placessidebar row:selected {
+  background-image: linear-gradient(@cyan, @cyan); background-size: 2px 16px;
+  background-repeat: no-repeat; background-position: 2px 50%; }
+
+/* ── Notebook tabs ───────────────────────────────────────────────────────── */
+notebook > header { background-color: @surface; border-color: @border; padding: 3px 5px 0; }
+notebook > header > tabs > tab { background-color: transparent; color: @muted;
+  border: 1px solid transparent; border-radius: 5px 5px 0 0; padding: 5px 10px; }
+notebook > header > tabs > tab:hover { color: @foreground; background-color: @hover; }
+notebook > header > tabs > tab:checked { background-color: @space; color: @foreground;
+  border-color: @border; border-bottom-color: @space; box-shadow: inset 0 2px 0 @cyan; }
+
+/* ── Controls ────────────────────────────────────────────────────────────── */
+scale trough, progressbar trough, levelbar trough { background-color: @raised;
+  border: 1px solid @border; border-radius: 999px; min-height: 6px; }
+scale fill, scale highlight, progressbar progress, levelbar block.filled {
+  background-color: @cyan; border: none; border-radius: 999px; }
+scale slider { background-color: @foreground; border: 2px solid @cyan;
+  border-radius: 50%; min-width: 14px; min-height: 14px; }
+switch { background-color: @raised; border: 1px solid @border;
+  border-radius: 999px; min-width: 38px; min-height: 20px; padding: 2px; }
+switch slider { background-color: @muted; border-radius: 50%; min-width: 14px; min-height: 14px; }
+switch:checked { background-color: @blue; border-color: @cyan; }
+switch:checked slider { background-color: @cyan; }
+checkbutton check, radiobutton radio { background-color: @space;
+  border: 1px solid @muted; border-radius: 4px; min-width: 15px; min-height: 15px; }
+radiobutton radio { border-radius: 50%; }
+checkbutton:hover check, radiobutton:hover radio { border-color: @cyan; }
+checkbutton:checked check, radiobutton:checked radio, checkbutton:indeterminate check {
+  background-color: @blue; border-color: @cyan; color: @on_accent; }
+
+/* ── Menus, popovers, tooltips ───────────────────────────────────────────── */
+/* GTK 4 draws the popover arrow over its contents; the node itself stays transparent. */
+popover { background-color: transparent; border: none; padding: 0; }
+popover contents { background-color: @surface; color: @foreground;
+  border: 1px solid @border; border-radius: 8px; padding: 4px;
+  box-shadow: 0 6px 18px @shadow; }
+menu, .menu { background-color: @surface; color: @foreground;
+  border: 1px solid @border; border-radius: 8px; padding: 4px; }
+menuitem, modelbutton, button.model { background-color: transparent; color: @foreground;
+  border: none; border-radius: 5px; padding: 6px 10px; }
+menuitem:hover, modelbutton:hover, button.model:hover { background-color: @raised; }
+tooltip, .tooltip { background-color: @raised; color: @foreground;
+  border: 1px solid @cyan; border-radius: 5px; padding: 5px 8px; }
+
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+scrollbar, scrollbar trough { background-color: transparent; border: none; padding: 0; }
+scrollbar slider { background-color: @slider; border: none; border-radius: 999px;
+  min-width: 7px; min-height: 7px; margin: 1px; }
+scrollbar slider:hover { background-color: @cyan; }
+scrollbar button, scrollbar arrow { -gtk-icon-source: none; min-width: 0; min-height: 0;
+  border: none; background: none; padding: 0; margin: 0; }
+
+/* ── Chrome details ──────────────────────────────────────────────────────── */
+frame > border { border: 1px solid @border; border-radius: 5px; }
+separator { background-color: @border; min-width: 1px; min-height: 1px; }
+paned > separator { background-color: @border; background-image: none; border: none;
+  box-shadow: none; min-width: 1px; min-height: 1px; }
+statusbar, .statusbar { background-color: @surface; color: @muted;
+  border-top: 1px solid @border; padding: 3px 6px; }
+toolbar, .toolbar { background-color: @surface; border-bottom: 1px solid @border; padding: 2px 4px; }
+
+/* ── Text semantics ──────────────────────────────────────────────────────── */
+link, *:link { color: @cyan; }
+link:hover, *:link:hover { color: @cyan_hi; }
+:visited { color: @muted; }
+.dim-label { color: @muted; }
+.success { color: @success; }
+.warning { color: @warning; }
+.error { color: @error; }
+spinner { color: @cyan; }

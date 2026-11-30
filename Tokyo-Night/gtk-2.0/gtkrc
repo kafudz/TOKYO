@@ -1,0 +1,67 @@
+# Tokyo Night — GTK 2
+# Engine-free flat theme based on folke/tokyonight.nvim (night palette).
+
+gtk-color-scheme = "base_color:#1A1B26\nfg_color:#C0CAF5\ntext_color:#C0CAF5\nbg_color:#1A1B26\nselected_bg_color:#7AA2F7\nselected_fg_color:#1A1B26\ntooltip_bg_color:#292E42\ntooltip_fg_color:#C0CAF5\nlink_color:#7DCFFF\ninsensitive_bg_color:#24283B\ninsensitive_fg_color:#565F89"
+
+style "tokyo-base" {
+  bg[NORMAL]        = @bg_color
+  bg[PRELIGHT]      = "#292E42"
+  bg[ACTIVE]        = "#3B4261"
+  bg[SELECTED]      = @selected_bg_color
+  bg[INSENSITIVE]   = @insensitive_bg_color
+
+  fg[NORMAL]        = @fg_color
+  fg[PRELIGHT]      = @fg_color
+  fg[ACTIVE]        = @selected_fg_color
+  fg[SELECTED]      = @selected_fg_color
+  fg[INSENSITIVE]   = @insensitive_fg_color
+
+  base[NORMAL]      = @base_color
+  base[PRELIGHT]    = "#292E42"
+  base[ACTIVE]      = @selected_bg_color
+  base[SELECTED]    = @selected_bg_color
+  base[INSENSITIVE] = @insensitive_bg_color
+
+  text[NORMAL]      = @text_color
+  text[PRELIGHT]    = @text_color
+  text[ACTIVE]      = @selected_fg_color
+  text[SELECTED]    = @selected_fg_color
+  text[INSENSITIVE] = @insensitive_fg_color
+
+  xthickness = 1
+  ythickness = 1
+}
+
+style "tokyo-button" = "tokyo-base" {
+  bg[NORMAL]   = "#292E42"
+  bg[PRELIGHT] = "#3B4261"
+}
+
+style "tokyo-entry" = "tokyo-base" {
+  bg[NORMAL]   = "#1A1B26"
+  base[NORMAL] = "#1A1B26"
+}
+
+style "tokyo-menu" = "tokyo-base" {
+  bg[NORMAL]   = "#24283B"
+  bg[SELECTED] = "#7AA2F7"
+}
+
+style "tokyo-tree" = "tokyo-base" {
+  ythickness = 3
+}
+
+style "tokyo-statusbar" = "tokyo-base" {
+  bg[NORMAL] = "#24283B"
+  ythickness = 2
+}
+
+class "GtkWidget"    style "tokyo-base"
+class "GtkButton"    style "tokyo-button"
+class "GtkEntry"     style "tokyo-entry"
+class "GtkTextView"  style "tokyo-entry"
+class "GtkTreeView"  style "tokyo-tree"
+class "GtkMenu"      style "tokyo-menu"
+class "GtkMenuItem"  style "tokyo-menu"
+class "GtkStatusbar" style "tokyo-statusbar"
+class "GtkTooltip"   style "tokyo-menu"

@@ -1,0 +1,67 @@
+# Tokyo Night Day — GTK 2
+# Engine-free flat theme based on folke/tokyonight.nvim (day palette).
+
+gtk-color-scheme = "base_color:#E1E2E7\nfg_color:#3760BF\ntext_color:#3760BF\nbg_color:#E1E2E7\nselected_bg_color:#2E7DE9\nselected_fg_color:#FFFFFF\ntooltip_bg_color:#D0D5E3\ntooltip_fg_color:#3760BF\nlink_color:#007197\ninsensitive_bg_color:#D0D5E3\ninsensitive_fg_color:#848CB5"
+
+style "tokyo-base" {
+  bg[NORMAL]        = @bg_color
+  bg[PRELIGHT]      = "#F0F0F5"
+  bg[ACTIVE]        = "#C4C8DA"
+  bg[SELECTED]      = @selected_bg_color
+  bg[INSENSITIVE]   = @insensitive_bg_color
+
+  fg[NORMAL]        = @fg_color
+  fg[PRELIGHT]      = @fg_color
+  fg[ACTIVE]        = @selected_fg_color
+  fg[SELECTED]      = @selected_fg_color
+  fg[INSENSITIVE]   = @insensitive_fg_color
+
+  base[NORMAL]      = @base_color
+  base[PRELIGHT]    = "#F0F0F5"
+  base[ACTIVE]      = @selected_bg_color
+  base[SELECTED]    = @selected_bg_color
+  base[INSENSITIVE] = @insensitive_bg_color
+
+  text[NORMAL]      = @text_color
+  text[PRELIGHT]    = @text_color
+  text[ACTIVE]      = @selected_fg_color
+  text[SELECTED]    = @selected_fg_color
+  text[INSENSITIVE] = @insensitive_fg_color
+
+  xthickness = 1
+  ythickness = 1
+}
+
+style "tokyo-button" = "tokyo-base" {
+  bg[NORMAL]   = "#F0F0F5"
+  bg[PRELIGHT] = "#E1E2E7"
+}
+
+style "tokyo-entry" = "tokyo-base" {
+  bg[NORMAL]   = "#E1E2E7"
+  base[NORMAL] = "#E1E2E7"
+}
+
+style "tokyo-menu" = "tokyo-base" {
+  bg[NORMAL]   = "#D0D5E3"
+  bg[SELECTED] = "#2E7DE9"
+}
+
+style "tokyo-tree" = "tokyo-base" {
+  ythickness = 3
+}
+
+style "tokyo-statusbar" = "tokyo-base" {
+  bg[NORMAL] = "#D0D5E3"
+  ythickness = 2
+}
+
+class "GtkWidget"    style "tokyo-base"
+class "GtkButton"    style "tokyo-button"
+class "GtkEntry"     style "tokyo-entry"
+class "GtkTextView"  style "tokyo-entry"
+class "GtkTreeView"  style "tokyo-tree"
+class "GtkMenu"      style "tokyo-menu"
+class "GtkMenuItem"  style "tokyo-menu"
+class "GtkStatusbar" style "tokyo-statusbar"
+class "GtkTooltip"   style "tokyo-menu"

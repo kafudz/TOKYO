@@ -1,28 +1,33 @@
-/* NASA Deep Space Dark — GTK 4
- * Deep-navy mission-control surfaces, cyan telemetry accents, 5-6px control radii.
+/* Tokyo Night Day — GTK 4
+ * Tokyo Night Day palette from folke/tokyonight.nvim: light blue-gray surfaces,
+ * saturated blue/teal accents, 5-6px control radii.
  * Pure CSS: no image assets, no engines, no external dependencies.
- * gtk-dark.css shares this sheet: the theme is dark by design.
+ * gtk-dark.css shares this sheet: the theme is light by design.
  */
 
 /* ── Palette ─────────────────────────────────────────────────────────────── */
-@define-color space      #0B1120;
-@define-color surface    #111827;
-@define-color raised     #1B2637;
-@define-color border     #24334C;
-@define-color foreground #E8F0FE;
-@define-color muted      #9AAAC5;
-@define-color blue       #0B3D91;
-@define-color cyan       #00D4FF;
-@define-color cyan_hi    #6FE9FF;
-@define-color warning    #FFB800;
-@define-color error      #FC3D21;
-@define-color success    #3DDC97;
-@define-color hover      rgba(232, 240, 254, 0.06);
-@define-color selection  rgba(0, 212, 255, 0.16);
-@define-color glow       rgba(0, 212, 255, 0.22);
-@define-color shadow     rgba(0, 0, 0, 0.55);
+@define-color space      #E1E2E7;
+@define-color surface    #D0D5E3;
+@define-color raised     #F0F0F5;
+@define-color border     #A8AECB;
+@define-color foreground #3760BF;
+@define-color muted      #6172B0;
+@define-color insensitive #848CB5;
+@define-color blue       #2E7DE9;
+@define-color cyan       #007197;
+@define-color cyan_hi    #007EA8;
+@define-color magenta    #9854F1;
+@define-color warning    #8C6C3E;
+@define-color error      #F52A65;
+@define-color success    #587539;
+@define-color on_accent  #FFFFFF;
+@define-color slider     #A1A6C5;
+@define-color hover      rgba(55, 96, 191, 0.08);
+@define-color selection  #B7C1E3;
+@define-color glow       rgba(46, 125, 233, 0.22);
+@define-color shadow     rgba(55, 96, 191, 0.18);
 
-/* Standard GTK 4 / libadwaita color names, mapped to the mission palette */
+/* Standard GTK 4 / libadwaita color names, mapped to the Tokyo Night Day palette */
 @define-color window_bg_color            @space;
 @define-color window_fg_color            @foreground;
 @define-color view_bg_color              @space;
@@ -41,38 +46,38 @@
 @define-color popover_bg_color           @surface;
 @define-color popover_fg_color           @foreground;
 @define-color accent_bg_color            @blue;
-@define-color accent_fg_color            #FFFFFF;
-@define-color accent_color               @cyan;
+@define-color accent_fg_color            @on_accent;
+@define-color accent_color               @blue;
 @define-color destructive_bg_color       @error;
-@define-color destructive_fg_color       #FFFFFF;
+@define-color destructive_fg_color       @on_accent;
 @define-color destructive_color          @error;
 @define-color success_bg_color           @success;
-@define-color success_fg_color           @space;
+@define-color success_fg_color           @on_accent;
 @define-color success_color              @success;
 @define-color warning_bg_color           @warning;
-@define-color warning_fg_color           @space;
+@define-color warning_fg_color           @on_accent;
 @define-color warning_color              @warning;
 @define-color error_bg_color             @error;
-@define-color error_fg_color             #FFFFFF;
+@define-color error_fg_color             @on_accent;
 @define-color error_color                @error;
 @define-color selected_bg_color          @blue;
-@define-color selected_fg_color          #FFFFFF;
+@define-color selected_fg_color          @on_accent;
 @define-color insensitive_bg_color       @surface;
-@define-color insensitive_fg_color       @muted;
+@define-color insensitive_fg_color       @insensitive;
 @define-color insensitive_base_color     @space;
 @define-color thumbnail_bg_color         @surface;
 @define-color thumbnail_fg_color         @foreground;
 @define-color scrollbar_outline_color    @shadow;
 @define-color borders                    @border;
 @define-color theme_selected_bg_color    @blue;
-@define-color theme_selected_fg_color    #FFFFFF;
+@define-color theme_selected_fg_color    @on_accent;
 
 /* ── Base states ─────────────────────────────────────────────────────────── */
 * { color: @foreground; caret-color: @cyan; text-shadow: none; box-shadow: none;
     outline-color: transparent; outline-style: solid; outline-width: 2px; outline-offset: -2px;
     -gtk-icon-style: regular; }
 *:focus-visible { outline-color: @cyan; }
-*:disabled { color: @muted; -gtk-icon-filter: opacity(0.5); }
+*:disabled { color: @insensitive; -gtk-icon-filter: opacity(0.5); }
 
 window, .background, dialog, dialog .content { background-color: @space; color: @foreground; }
 window.csd { border-radius: 10px; }
@@ -86,7 +91,7 @@ headerbar .title { font-weight: 600; }
 headerbar .subtitle { color: @muted; font-size: 0.9em; }
 headerbar button, .titlebar button { background-color: transparent; border-color: transparent; }
 headerbar button:hover, .titlebar button:hover { background-color: @hover; }
-headerbar button:active, .titlebar button:active { background-color: @blue; border-color: transparent; color: #FFFFFF; }
+headerbar button:active, .titlebar button:active { background-color: @blue; border-color: transparent; color: @on_accent; }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 button, .button { background-color: @raised; color: @foreground;
@@ -95,16 +100,16 @@ button, .button { background-color: @raised; color: @foreground;
   transition: background-color 120ms ease, border-color 120ms ease; }
 button:hover, .button:hover { background-color: shade(@raised, 1.12); border-color: @cyan; }
 button:active, button:checked, .button:active, .button:checked {
-  background-color: @blue; color: #FFFFFF; border-color: @cyan; }
+  background-color: @blue; color: @on_accent; border-color: @cyan; }
 button.flat, .button.flat { background-color: transparent; border-color: transparent; }
 button.flat:hover, .button.flat:hover { background-color: @hover; }
 button.suggested-action, .suggested-action { background-color: @cyan; color: @space;
   border-color: @cyan; font-weight: 600; }
 button.destructive-action, .destructive-action { background-color: @error;
-  color: #FFFFFF; border-color: @error; }
+  color: @on_accent; border-color: @error; }
 button.circular, .button.circular { border-radius: 999px; padding: 5px; }
 button:disabled, button.suggested-action:disabled, button.destructive-action:disabled {
-  background-color: @surface; color: @muted; border-color: @border; }
+  background-color: @surface; color: @insensitive; border-color: @border; }
 
 /* ── Text entry ──────────────────────────────────────────────────────────── */
 entry, .entry, searchentry, spinbutton { background-color: @space; color: @foreground;
@@ -112,7 +117,7 @@ entry, .entry, searchentry, spinbutton { background-color: @space; color: @foreg
   min-height: 20px; caret-color: @cyan; }
 entry:hover, searchentry:hover, spinbutton:hover { border-color: @muted; }
 entry:focus-within, searchentry:focus-within { border-color: @cyan; box-shadow: 0 0 0 2px @glow; }
-entry:disabled { background-color: @surface; color: @muted; }
+entry:disabled { background-color: @surface; color: @insensitive; }
 spinbutton entry, spinbutton button { background: none; border: none; box-shadow: none; padding: 0 2px; }
 textview, .view { background-color: @space; color: @foreground; }
 textview text { background-color: transparent; color: @foreground; caret-color: @cyan; }
@@ -152,7 +157,7 @@ checkbutton check, radiobutton radio { background-color: @space;
 radiobutton radio { border-radius: 50%; }
 checkbutton:hover check, radiobutton:hover radio { border-color: @cyan; }
 checkbutton:checked check, radiobutton:checked radio, checkbutton:indeterminate check {
-  background-color: @blue; border-color: @cyan; color: #FFFFFF; }
+  background-color: @blue; border-color: @cyan; color: @on_accent; }
 
 /* ── Menus, popovers, tooltips ───────────────────────────────────────────── */
 /* GTK 4 draws the popover arrow over its contents; the node itself stays transparent. */
@@ -170,7 +175,7 @@ tooltip, .tooltip { background-color: @raised; color: @foreground;
 
 /* ── Scrollbars ──────────────────────────────────────────────────────────── */
 scrollbar, scrollbar trough { background-color: transparent; border: none; padding: 0; }
-scrollbar slider { background-color: #2C3B57; border: none; border-radius: 999px;
+scrollbar slider { background-color: @slider; border: none; border-radius: 999px;
   min-width: 7px; min-height: 7px; margin: 1px; }
 scrollbar slider:hover { background-color: @cyan; }
 scrollbar button, scrollbar arrow { -gtk-icon-source: none; min-width: 0; min-height: 0;

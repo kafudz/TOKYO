@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Tokyo Night Day
+Comment=Compact, asset-free light GTK 2/3/4 theme based on the Tokyo Night Day palette
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Tokyo-Night-Day
+IconTheme=Adwaita
+CursorTheme=Adwaita
+ButtonLayout=menu:minimize,maximize,close

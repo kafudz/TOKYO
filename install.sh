@@ -1,14 +1,16 @@
 #!/usr/bin/env sh
-# Install NASA Deep Space Dark into a user or system theme directory.
+# Install Tokyo Night GTK themes into a user or system theme directory.
 set -eu
 
 src_root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-theme="$src_root/NASA-Deep-Space-Dark"
+themes="Tokyo-Night Tokyo-Night-Day"
 
-if [ ! -d "$theme" ]; then
-    echo "install.sh: missing $theme" >&2
-    exit 1
-fi
+for theme in $themes; do
+    if [ ! -d "$src_root/$theme" ]; then
+        echo "install.sh: missing $src_root/$theme" >&2
+        exit 1
+    fi
+done
 
 case "${1:---user}" in
     --user)   dest="${XDG_DATA_HOME:-$HOME/.local/share}/themes" ;;
@@ -17,5 +19,7 @@ case "${1:---user}" in
 esac
 
 mkdir -p "$dest"
-cp -R "$theme" "$dest/"
-echo "Installed $dest/NASA-Deep-Space-Dark"
+for theme in $themes; do
+    cp -R "$src_root/$theme" "$dest/"
+    echo "Installed $dest/$theme"
+done
