@@ -1,63 +1,159 @@
-@define-color bg_default       #0B1120;
-@define-color bg_surface       #111827;
-@define-color bg_surface_hover #1A2535;
-@define-color accent_primary   #0B3D91;
-@define-color accent_secondary #00D4FF;
-@define-color fg_primary       #E8F0FE;
-@define-color fg_secondary     #AEB0B5;
-@define-color warning          #FFB800;
-@define-color error            #FC3D21;
+/* NASA Deep Space Dark — GTK 3
+ * Deep-navy mission-control surfaces, cyan telemetry accents, 5-6px control radii.
+ * Pure CSS: no image assets, no engines, no external dependencies.
+ */
 
-* { outline-color: @accent_secondary; outline-style: solid; outline-width: 1px; outline-offset: -2px; }
+/* ── Palette ─────────────────────────────────────────────────────────────── */
+@define-color space      #0B1120;
+@define-color surface    #111827;
+@define-color raised     #1B2637;
+@define-color border     #24334C;
+@define-color foreground #E8F0FE;
+@define-color muted      #9AAAC5;
+@define-color blue       #0B3D91;
+@define-color cyan       #00D4FF;
+@define-color cyan_hi    #6FE9FF;
+@define-color warning    #FFB800;
+@define-color error      #FC3D21;
+@define-color success    #3DDC97;
+@define-color hover      rgba(232, 240, 254, 0.06);
+@define-color selection  rgba(0, 212, 255, 0.16);
+@define-color glow       rgba(0, 212, 255, 0.22);
 
-window, .background { background-color: @bg_default; color: @fg_primary; }
+/* Named colors consumed by third-party GTK 3 apps */
+@define-color theme_fg_color              @foreground;
+@define-color theme_text_color            @foreground;
+@define-color theme_bg_color              @space;
+@define-color theme_base_color            @space;
+@define-color theme_selected_bg_color     @blue;
+@define-color theme_selected_fg_color     #FFFFFF;
+@define-color theme_insensitive_bg_color  @surface;
+@define-color theme_insensitive_fg_color  @muted;
+@define-color theme_unfocused_bg_color    @space;
+@define-color theme_unfocused_fg_color    @foreground;
+@define-color theme_unfocused_base_color  @space;
+@define-color theme_unfocused_text_color  @foreground;
+@define-color insensitive_base_color      @space;
+@define-color borders                     @border;
+@define-color link_color                  @cyan;
 
-headerbar, .titlebar {
-  background-color: @bg_surface; color: @fg_primary;
-  border-bottom: 1px solid shade(@bg_default, 0.7);
-  min-height: 46px; padding: 0 8px;
-}
+/* ── Base states ─────────────────────────────────────────────────────────── */
+* { color: @foreground; text-shadow: none; box-shadow: none;
+    outline-color: transparent; outline-style: solid; outline-width: 2px; outline-offset: -2px; }
+*:focus { outline-color: @cyan; }
+*:disabled { color: @muted; -gtk-icon-effect: dim; }
 
-button {
-  background-color: @bg_surface; color: @fg_primary;
-  border: 1px solid shade(@bg_default, 0.6);
-  border-radius: 6px; padding: 6px 14px;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-button:hover { background-color: @bg_surface_hover; border-color: @accent_secondary; }
-button:active, button:checked { background-color: @accent_primary; color: #FFFFFF; border-color: @accent_primary; }
-button.destructive-action { background-color: @error; color: #FFFFFF; }
+window, .background, dialog, messagedialog { background-color: @space; color: @foreground; }
+window.csd decoration { border-radius: 8px 8px 0 0; }
+.maximized decoration, .fullscreen decoration { border-radius: 0; }
 
-entry, textview, spinbutton {
-  background-color: @bg_surface; color: @fg_primary;
-  border: 1px solid shade(@bg_default, 0.6);
-  border-radius: 4px; padding: 6px 8px;
-  caret-color: @accent_secondary;
-}
-entry:focus, textview:focus { border-color: @accent_secondary; box-shadow: 0 0 0 2px alpha(@accent_secondary, 0.25); }
+/* ── Header bar ──────────────────────────────────────────────────────────── */
+headerbar, .titlebar { background-color: @surface; color: @foreground;
+  border-bottom: 1px solid @border; min-height: 42px; padding: 0 6px; }
+headerbar:backdrop, .titlebar:backdrop { background-color: @space; color: @muted; }
+headerbar .title { font-weight: 600; }
+headerbar .subtitle { color: @muted; font-size: 0.9em; }
+headerbar button, .titlebar button { background-color: transparent; border-color: transparent; }
+headerbar button:hover, .titlebar button:hover { background-color: @hover; }
+headerbar button:active, .titlebar button:active { background-color: @blue; border-color: transparent; color: #FFFFFF; }
 
-selection, *:selected { background-color: @accent_primary; color: #FFFFFF; }
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+button { background-color: @raised; color: @foreground;
+  border: 1px solid @border; border-radius: 6px;
+  padding: 5px 12px; min-height: 22px;
+  transition: background-color 120ms ease, border-color 120ms ease; }
+button:hover { background-color: shade(@raised, 1.12); border-color: @cyan; }
+button:active, button:checked { background-color: @blue; color: #FFFFFF; border-color: @cyan; }
+button.flat { background-color: transparent; border-color: transparent; }
+button.flat:hover { background-color: @hover; }
+button.suggested-action { background-color: @cyan; color: @space; border-color: @cyan; font-weight: 600; }
+button.destructive-action { background-color: @error; color: #FFFFFF; border-color: @error; }
+button.circular { border-radius: 999px; padding: 5px; }
+button:disabled, button.suggested-action:disabled, button.destructive-action:disabled {
+  background-color: @surface; color: @muted; border-color: @border; }
 
-menu, .menu, popover {
-  background-color: @bg_surface; color: @fg_primary;
-  border: 1px solid shade(@bg_default, 0.5);
-  border-radius: 8px; padding: 4px;
-}
-menuitem { padding: 6px 12px; border-radius: 4px; }
-menuitem:hover { background-color: @bg_surface_hover; }
+/* ── Text entry ──────────────────────────────────────────────────────────── */
+entry, .entry, searchentry, spinbutton { background-color: @space; color: @foreground;
+  border: 1px solid @border; border-radius: 5px; padding: 5px 8px;
+  min-height: 20px; caret-color: @cyan; }
+entry:hover, searchentry:hover, spinbutton:hover { border-color: @muted; }
+entry:focus, searchentry:focus { border-color: @cyan; box-shadow: 0 0 0 2px @glow; }
+entry:disabled { background-color: @surface; color: @muted; }
+spinbutton > entry, spinbutton > button { background: none; border: none; box-shadow: none; padding: 0 2px; }
+textview, .view { background-color: @space; color: @foreground; }
+textview text { background-color: transparent; color: @foreground; caret-color: @cyan; }
 
-scrollbar { background-color: transparent; }
-scrollbar slider { background-color: shade(@bg_surface, 1.2); border-radius: 10px; min-width: 8px; min-height: 8px; }
-scrollbar slider:hover { background-color: @accent_secondary; }
+/* ── Views, rows, selection ──────────────────────────────────────────────── */
+selection, *:selected, row:selected, treeview.view:selected { background-color: @selection; color: @foreground; }
+row, listbox row, placessidebar row { padding: 5px 8px; min-height: 24px; }
+row:hover, placessidebar row:hover { background-color: @hover; }
+.sidebar, placessidebar { background-color: @surface; color: @foreground; border-right: 1px solid @border; }
+.sidebar row:selected, placessidebar row:selected {
+  background-image: linear-gradient(@cyan, @cyan); background-size: 2px 16px;
+  background-repeat: no-repeat; background-position: 2px 50%; }
 
-tooltip { background-color: @bg_surface; color: @fg_primary; border: 1px solid @accent_secondary; border-radius: 4px; padding: 4px 8px; }
+/* ── Notebook tabs ───────────────────────────────────────────────────────── */
+notebook > header { background-color: @surface; border-color: @border; padding: 3px 5px 0; }
+notebook > header > tabs > tab { background-color: transparent; color: @muted;
+  border: 1px solid transparent; border-radius: 5px 5px 0 0; padding: 5px 10px; }
+notebook > header > tabs > tab:hover { color: @foreground; background-color: @hover; }
+notebook > header > tabs > tab:checked { background-color: @space; color: @foreground;
+  border-color: @border; border-bottom-color: @space; box-shadow: inset 0 2px 0 @cyan; }
 
-link, *:link { color: @accent_secondary; }
-link:hover { color: shade(@accent_secondary, 1.2); }
+/* ── Controls ────────────────────────────────────────────────────────────── */
+scale trough, progressbar trough, levelbar trough { background-color: @raised;
+  border: 1px solid @border; border-radius: 999px; min-height: 6px; }
+scale highlight, scale fill, progressbar progress, levelbar block.filled {
+  background-color: @cyan; border: none; border-radius: 999px; }
+scale slider { background-color: @foreground; border: 2px solid @cyan;
+  border-radius: 50%; min-width: 14px; min-height: 14px; }
+switch { background-color: @raised; border: 1px solid @border;
+  border-radius: 999px; min-width: 38px; min-height: 20px; }
+switch slider { background-color: @muted; border-radius: 50%; min-width: 14px; min-height: 14px; }
+switch:checked { background-color: @blue; border-color: @cyan; }
+switch:checked slider { background-color: @cyan; }
+check, radio { background-color: @space; border: 1px solid @muted;
+  border-radius: 4px; min-width: 15px; min-height: 15px; }
+radio { border-radius: 50%; }
+check:checked, radio:checked, check:indeterminate { background-color: @blue; border-color: @cyan; color: #FFFFFF; }
+check:hover, radio:hover { border-color: @cyan; }
 
-switch { background-color: shade(@bg_default, 0.8); border-radius: 14px; }
-switch:checked { background-color: @accent_primary; }
-switch slider { background-color: @fg_primary; border-radius: 12px; }
+/* ── Menus, popovers, tooltips ───────────────────────────────────────────── */
+menu, .menu, popover, .popover { background-color: @surface; color: @foreground;
+  border: 1px solid @border; border-radius: 8px; padding: 4px; }
+menuitem, .menuitem, modelbutton { background-color: transparent; color: @foreground;
+  border-radius: 5px; padding: 6px 10px; }
+menuitem:hover, menuitem:selected, .menuitem:hover, modelbutton:hover { background-color: @raised; }
+tooltip, .tooltip { background-color: @raised; color: @foreground;
+  border: 1px solid @cyan; border-radius: 5px; padding: 5px 8px; }
 
-progressbar trough { background-color: @bg_surface; border-radius: 4px; }
-progressbar progress { background-color: @accent_secondary; border-radius: 4px; }
+/* ── Scrollbars ──────────────────────────────────────────────────────────── */
+scrollbar { -GtkScrollbar-has-backward-stepper: false; -GtkScrollbar-has-forward-stepper: false;
+  background-color: transparent; border: none; }
+scrollbar trough { background-color: transparent; border: none; }
+scrollbar slider { background-color: #2C3B57; border: none; border-radius: 999px;
+  min-width: 7px; min-height: 7px; margin: 1px; }
+scrollbar slider:hover { background-color: @cyan; }
+scrollbar button, scrollbar arrow { -gtk-icon-source: none; min-width: 0; min-height: 0;
+  border: none; background: none; padding: 0; margin: 0; }
+
+/* ── Chrome details ──────────────────────────────────────────────────────── */
+frame > border { border: 1px solid @border; border-radius: 5px; }
+separator { background-color: @border; min-width: 1px; min-height: 1px; }
+paned > separator { background-color: @border; background-image: none; border: none;
+  min-width: 1px; min-height: 1px; }
+paned separator { -gtk-icon-source: none; }
+statusbar { background-color: @surface; color: @muted;
+  border-top: 1px solid @border; padding: 3px 6px; }
+statusbar frame > border { background: none; border: none; }
+toolbar:not(.inline-toolbar) { background-color: @surface; border-bottom: 1px solid @border; padding: 2px 4px; }
+
+/* ── Text semantics ──────────────────────────────────────────────────────── */
+link, *:link { color: @cyan; }
+link:hover, *:link:hover { color: @cyan_hi; }
+:visited { color: @muted; }
+.dim-label { color: @muted; }
+.success { color: @success; }
+.warning { color: @warning; }
+.error { color: @error; }
+spinner { color: @cyan; }
