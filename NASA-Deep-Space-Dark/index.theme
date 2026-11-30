@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=NASA Deep Space Dark
+Comment=A sophisticated dark GTK2/3/4 theme inspired by NASA mission-control interfaces.
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=NASA-Deep-Space-Dark
+MetacityTheme=NASA-Deep-Space-Dark
+IconTheme=Adwaita
+CursorTheme=Adwaita
+ButtonLayout=menu:minimize,maximize,close

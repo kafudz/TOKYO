@@ -1,0 +1,63 @@
+@define-color bg_default       #0B1120;
+@define-color bg_surface       #111827;
+@define-color bg_surface_hover #1A2535;
+@define-color accent_primary   #0B3D91;
+@define-color accent_secondary #00D4FF;
+@define-color fg_primary       #E8F0FE;
+@define-color fg_secondary     #AEB0B5;
+@define-color warning          #FFB800;
+@define-color error            #FC3D21;
+
+* { outline-color: @accent_secondary; outline-style: solid; outline-width: 1px; outline-offset: -2px; }
+
+window, .background { background-color: @bg_default; color: @fg_primary; }
+
+headerbar, .titlebar {
+  background-color: @bg_surface; color: @fg_primary;
+  border-bottom: 1px solid shade(@bg_default, 0.7);
+  min-height: 46px; padding: 0 8px;
+}
+
+button {
+  background-color: @bg_surface; color: @fg_primary;
+  border: 1px solid shade(@bg_default, 0.6);
+  border-radius: 6px; padding: 6px 14px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+button:hover { background-color: @bg_surface_hover; border-color: @accent_secondary; }
+button:active, button:checked { background-color: @accent_primary; color: #FFFFFF; border-color: @accent_primary; }
+button.destructive-action { background-color: @error; color: #FFFFFF; }
+
+entry, textview, spinbutton {
+  background-color: @bg_surface; color: @fg_primary;
+  border: 1px solid shade(@bg_default, 0.6);
+  border-radius: 4px; padding: 6px 8px;
+  caret-color: @accent_secondary;
+}
+entry:focus, textview:focus { border-color: @accent_secondary; box-shadow: 0 0 0 2px alpha(@accent_secondary, 0.25); }
+
+selection, *:selected { background-color: @accent_primary; color: #FFFFFF; }
+
+menu, .menu, popover {
+  background-color: @bg_surface; color: @fg_primary;
+  border: 1px solid shade(@bg_default, 0.5);
+  border-radius: 8px; padding: 4px;
+}
+menuitem { padding: 6px 12px; border-radius: 4px; }
+menuitem:hover { background-color: @bg_surface_hover; }
+
+scrollbar { background-color: transparent; }
+scrollbar slider { background-color: shade(@bg_surface, 1.2); border-radius: 10px; min-width: 8px; min-height: 8px; }
+scrollbar slider:hover { background-color: @accent_secondary; }
+
+tooltip { background-color: @bg_surface; color: @fg_primary; border: 1px solid @accent_secondary; border-radius: 4px; padding: 4px 8px; }
+
+link, *:link { color: @accent_secondary; }
+link:hover { color: shade(@accent_secondary, 1.2); }
+
+switch { background-color: shade(@bg_default, 0.8); border-radius: 14px; }
+switch:checked { background-color: @accent_primary; }
+switch slider { background-color: @fg_primary; border-radius: 12px; }
+
+progressbar trough { background-color: @bg_surface; border-radius: 4px; }
+progressbar progress { background-color: @accent_secondary; border-radius: 4px; }
