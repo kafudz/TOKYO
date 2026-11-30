@@ -23,6 +23,17 @@ gsettings set org.gnome.desktop.interface gtk-theme 'NASA-Deep-Space-Dark'
 
 Log out and back in (or restart the application) for GTK 2 apps to pick it up.
 
+### Arch Linux
+
+The bundled `PKGBUILD` builds `nasa-deep-space-dark-git` from the git source:
+
+```sh
+makepkg -si
+makepkg --printsrcinfo > .SRCINFO   # when preparing an AUR submission
+```
+
+It installs the theme to `/usr/share/themes/NASA-Deep-Space-Dark`.
+
 ## Layout
 
 ```
